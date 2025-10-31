@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Latar Belakang Proposal Akademik</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .info-box h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-box p {
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .prompt-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+            margin-bottom: 30px;
+        }
+
+        .prompt-section h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .prompt-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            font-family: 'Courier New', monospace;
+            line-height: 1.8;
+            font-size: 0.95em;
+            color: #2c3e50;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 400px;
+            overflow-y: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+
+        .copy-btn.copied {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .references-section {
+            background: #fff3cd;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #ffc107;
+            margin-top: 30px;
+        }
+
+        .references-section h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .references-section ol {
+            padding-left: 25px;
+            line-height: 2;
+        }
+
+        .references-section li {
+            margin-bottom: 15px;
+            color: #533f03;
+        }
+
+        .references-section a {
+            color: #0066cc;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .references-section a:hover {
+            text-decoration: underline;
+        }
+
+        .tips-section {
+            background: #d1ecf1;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #17a2b8;
+            margin-top: 30px;
+        }
+
+        .tips-section h3 {
+            color: #0c5460;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .tips-section ul {
+            padding-left: 25px;
+            line-height: 2;
+            color: #0c5460;
+        }
+
+        .tips-section li {
+            margin-bottom: 10px;
+        }
+
+        .icon {
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .prompt-box {
+                font-size: 0.85em;
+                padding: 15px;
+            }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Generator Latar Belakang Proposal Akademik</h1>
+            <p>Sistem Kasir Digital Terintegrasi QRIS pada UMKM Kuliner</p>
+        </div>
+
+        <div class="content">
+            <div class="info-box">
+                <h2><span class="icon">🎯</span> Judul Penelitian</h2>
+                <p><strong>"Implementasi Sistem Kasir Digital Terintegrasi QRIS pada UMKM Kuliner di Kabupaten Polewali Mandar dengan Metode Prototype"</strong></p>
+            </div>
+
+            <div class="prompt-section">
+                <h3><span class="icon">✍️</span> Prompt untuk AI (Copy dan Gunakan)</h3>
+                <div class="prompt-box" id="promptText">Saya membutuhkan bantuan untuk menulis latar belakang proposal penelitian dengan spesifikasi berikut:
+
+**JUDUL PENELITIAN:**
+"Implementasi Sistem Kasir Digital Terintegrasi QRIS pada UMKM Kuliner di Kabupaten Polewali Mandar dengan Metode Prototype"
+
+**PERSYARATAN PENULISAN:**
+
+1. **Struktur Latar Belakang:**
+   - Paragraf 1: Fenomena global digitalisasi pembayaran dan transformasi digital UMKM
+   - Paragraf 2: Konteks nasional Indonesia tentang QRIS dan kebijakan pemerintah untuk UMKM
+   - Paragraf 3: Kondisi spesifik UMKM kuliner di Kabupaten Polewali Mandar dan permasalahan sistem pembayaran tradisional
+   - Paragraf 4: Gap penelitian dan pentingnya sistem kasir digital terintegrasi QRIS
+   - Paragraf 5: Justifikasi pemilihan metode prototype dan kontribusi penelitian
+
+2. **Gaya Penulisan:**
+   - Bahasa akademik dan ilmiah yang formal
+   - Parafrase semua kalimat agar terlihat seperti tulisan manusia asli
+   - Hindari plagiasi dengan menggunakan kalimat yang benar-benar original
+   - Gunakan transisi antar paragraf yang smooth dan logis
+   - Panjang sekitar 1000-1500 kata
+
+3. **Referensi dan Sitasi:**
+   - Gunakan TEPAT 5 jurnal Indonesia yang relevan
+   - Format sitasi: APA Style (American Psychological Association) 7th edition
+   - Setiap sitasi harus dalam format: (Nama Penulis, Tahun)
+   - Sertakan minimal 8-12 sitasi tersebar di seluruh paragraf
+   - Pastikan link URL jurnal valid dan dapat diakses
+
+4. **Konten yang Harus Dimasukkan:**
+   - Statistik atau data tentang UMKM di Indonesia
+   - Perkembangan QRIS dan pembayaran digital
+   - Permasalahan UMKM kuliner dalam sistem pembayaran
+   - Definisi dan keunggulan metode prototype
+   - Manfaat sistem kasir digital terintegrasi QRIS
+
+5. **Jurnal Indonesia yang Harus Direferensikan:**
+   Gunakan jurnal-jurnal Indonesia yang membahas tentang:
+   - UMKM dan digitalisasi
+   - Sistem pembayaran digital/QRIS
+   - Pengembangan sistem informasi dengan metode prototype
+   - Teknologi informasi untuk bisnis/UMKM
+   - E-commerce atau fintech di Indonesia
+
+**OUTPUT YANG DIHARAPKAN:**
+
+1. Teks latar belakang lengkap (1000-1500 kata)
+2. Daftar referensi lengkap dalam format APA di bagian akhir
+3. Pastikan setiap referensi memiliki:
+   - Nama penulis lengkap
+   - Tahun publikasi
+   - Judul artikel/jurnal
+   - Nama jurnal
+   - Volume dan nomor
+   - Halaman
+   - DOI atau URL yang valid dan dapat diakses
+
+**CONTOH FORMAT REFERENSI APA:**
+Penulis, A. A., & Penulis, B. B. (Tahun). Judul artikel. Nama Jurnal, Volume(Nomor), halaman-halaman. https://doi.org/xxxxx
+
+**PENTING:**
+- Parafrase semua paragraf dengan gaya bahasa yang berbeda dari sumber asli
+- Pastikan tidak ada kalimat yang identik dengan jurnal yang direferensikan
+- Gunakan variasi struktur kalimat (aktif, pasif, kompleks, majemuk)
+- Link URL/DOI harus valid dan dapat diverifikasi
+- Tulisan harus lolos pengecekan plagiarisme
+
+Tolong buatkan latar belakang proposal dengan semua persyaratan di atas.</div>
+                <button class="copy-btn" onclick="copyPrompt()">
+                    <span class="icon">📋</span>
+                    <span id="btnText">Salin Prompt</span>
+                </button>
+            </div>
+
+            <div class="tips-section">
+                <h3><span class="icon">💡</span> Tips Penggunaan</h3>
+                <ul>
+                    <li><strong>Salin prompt di atas</strong> dengan mengklik tombol "Salin Prompt"</li>
+                    <li><strong>Paste ke AI seperti ChatGPT, Claude, atau Gemini</strong> untuk menghasilkan latar belakang</li>
+                    <li><strong>Review hasil</strong> yang dihasilkan AI dan pastikan semua referensi valid</li>
+                    <li><strong>Cek link jurnal</strong> yang disediakan untuk memastikan dapat diakses</li>
+                    <li><strong>Edit dan sesuaikan</strong> dengan kondisi spesifik penelitian Anda</li>
+                    <li><strong>Jalankan plagiarism checker</strong> untuk memastikan originalitas</li>
+                    <li><strong>Konsultasikan dengan dosen pembimbing</strong> sebelum finalisasi</li>
+                </ul>
+            </div>
+
+            <div class="references-section">
+                <h3><span class="icon">📖</span> Contoh Jurnal Indonesia yang Relevan</h3>
+                <p style="margin-bottom: 15px; font-style: italic; color: #856404;">
+                    Berikut adalah contoh jurnal Indonesia yang dapat digunakan sebagai referensi (AI akan mencari jurnal spesifik yang sesuai):
+                </p>
+                <ol>
+                    <li><strong>Jurnal Sistem Informasi</strong> - Membahas pengembangan sistem informasi dan teknologi
+                        <br><a href="https://jsi.cs.ui.ac.id/" target="_blank">https://jsi.cs.ui.ac.id/</a>
+                    </li>
+                    <li><strong>Jurnal Teknik Informatika</strong> - Fokus pada implementasi teknologi dan software engineering
+                        <br><a href="https://ejurnal.ars.ac.id/index.php/jti" target="_blank">https://ejurnal.ars.ac.id/index.php/jti</a>
+                    </li>
+                    <li><strong>Jurnal Ekonomi dan Bisnis</strong> - Membahas UMKM dan ekonomi digital
+                        <br><a href="https://journal.feb.unmul.ac.id/index.php/JURNALJAM" target="_blank">https://journal.feb.unmul.ac.id/</a>
+                    </li>
+                    <li><strong>Jurnal Teknologi Informasi dan Komunikasi</strong> - E-commerce dan fintech
+                        <br><a href="https://ejournal.unsri.ac.id/index.php/jsi" target="_blank">https://ejournal.unsri.ac.id/index.php/jsi</a>
+                    </li>
+                    <li><strong>Jurnal Manajemen dan Kewirausahaan</strong> - Pengembangan UMKM dan inovasi bisnis
+                        <br><a href="https://journal.petra.ac.id/index.php/man" target="_blank">https://journal.petra.ac.id/index.php/man</a>
+                    </li>
+                </ol>
+                <p style="margin-top: 15px; font-style: italic; color: #856404;">
+                    <strong>Catatan:</strong> AI akan mencari jurnal spesifik yang paling relevan dengan topik penelitian Anda dari database jurnal Indonesia.
+                </p>
+            </div>
+
+            <div class="tips-section" style="background: #d4edda; border-left-color: #28a745;">
+                <h3 style="color: #155724;"><span class="icon">✅</span> Langkah Selanjutnya</h3>
+                <ul style="color: #155724;">
+                    <li><strong>Langkah 1:</strong> Salin prompt di atas</li>
+                    <li><strong>Langkah 2:</strong> Buka ChatGPT, Claude, atau AI assistant favorit Anda</li>
+                    <li><strong>Langkah 3:</strong> Paste prompt dan jalankan</li>
+                    <li><strong>Langkah 4:</strong> Verifikasi semua link jurnal yang diberikan</li>
+                    <li><strong>Langkah 5:</strong> Cek originalitas dengan plagiarism checker</li>
+                    <li><strong>Langkah 6:</strong> Edit sesuai kebutuhan dan style penulisan Anda</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyPrompt() {
+            const promptText = document.getElementById('promptText').innerText;
+            const btn = document.querySelector('.copy-btn');
+            const btnText = document.getElementById('btnText');
+
+            navigator.clipboard.writeText(promptText).then(() => {
+                btn.classList.add('copied');
+                btnText.textContent = 'Berhasil Disalin! ✓';
+
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btnText.textContent = 'Salin Prompt';
+                }, 3000);
+            }).catch(err => {
+                alert('Gagal menyalin. Silakan salin manual dengan Ctrl+C.');
+                console.error('Error copying text: ', err);
+            });
+        }
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
